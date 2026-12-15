@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nearby_title">اطراف</string>
+    <string name="nearby_drawer">اطراف (Wi-Fi Direct، بلوتوث)</string>
+
+    <string name="nearby_share_title">هم‌رسانی اتصال من</string>
+    <string name="nearby_share_desc">گوشی‌های نزدیک می‌توانند از راه Wi-Fi Direct از اتصال این گوشی استفاده کنند. هر گوشی‌ای که بخواهد وصل شود، باید شما تایید کنید. فقط تا وقتی لازم است روشنش نگه دارید.</string>
+    <string name="nearby_share_switch">هم‌رسانی با Wi-Fi Direct</string>
+    <string name="nearby_share_direct">ترافیک هم‌رسانی‌شده مستقیم برود، نه از سرور VPN (برای استارلینک یا هر اتصال بی‌فیلتر دیگر)</string>
+    <string name="nearby_share_starting">در حال راه‌اندازی…</string>
+    <string name="nearby_share_network">شبکه: %1$s</string>
+    <string name="nearby_share_password">رمز: %1$s</string>
+    <string name="nearby_share_proxy">گوشی‌های بی‌این‌برنامه: کد را اسکن کنند تا به شبکه بپیوندند، بعد پراکسی وای‌فای را روی %1$s و درگاه %2$d بگذارند.</string>
+    <string name="nearby_share_needs_core">اول وصل شوید: گوشی‌های نزدیک فقط وقتی می‌توانند از اتصال شما استفاده کنند که این برنامه وصل باشد.</string>
+    <string name="nearby_share_name_hint">گوشی‌های نزدیک نام Wi-Fi Direct این گوشی را می‌بینند. یک نام بی‌نشان انتخاب کنید: تنظیمات ← وای‌فای ← Wi-Fi Direct.</string>
+    <string name="nearby_connect">اتصال</string>
+
+    <string name="nearby_join_title">استفاده از اتصال یک گوشی نزدیک</string>
+    <string name="nearby_join_desc">گوشی‌ای را که در حال هم‌رسانی است پیدا کنید و به آن بپیوندید. گوشی دیگر باید تایید کند.</string>
+    <string name="nearby_find">جست‌وجو</string>
+    <string name="nearby_stop_finding">توقف جست‌وجو</string>
+    <string name="nearby_join">پیوستن به %1$s</string>
+    <string name="nearby_unnamed_host">گوشی نزدیک %1$s</string>
+    <string name="nearby_joining">در حال پیوستن به %1$s… گوشی دیگر باید تایید کند.</string>
+    <string name="nearby_joined">به %1$s پیوستید. ترافیک شما از آن می‌گذرد.</string>
+    <string name="nearby_leave">جدا شدن</string>
+    <string name="nearby_joined_profile_name">نزدیک: %1$s</string>
+
+    <string name="nearby_relay_title">به‌روزرسانی کانفیگ با بلوتوث</string>
+    <string name="nearby_relay_desc">به‌روزرسانی‌هایی را که سرور امضا کرده، حتا بی‌اینترنت، به گوشی‌های نزدیک می‌رساند. فقط به‌روزرسانی‌های امضاشده پذیرفته و بازپخش می‌شوند؛ این گوشی هرگز چیزی از خودش اضافه نمی‌کند.</string>
+    <string name="nearby_relay_switch">بازپخش به‌روزرسانی‌های امضاشده</string>
+    <string name="nearby_relay_unavailable">این نسخه کلید سرور ندارد، پس بازپخش خاموش است.</string>
+    <string name="nearby_relay_status">گوشی‌های نزدیک: %1$d · تبادل‌ها: %2$d</string>
+    <string name="nearby_relay_no_advertise">این گوشی نمی‌تواند با بلوتوث اعلام حضور کند، اما همچنان می‌تواند به‌روزرسانی‌ها را به دیگران برساند.</string>
+    <string name="nearby_bundle_none">هنوز به‌روزرسانی امضاشده‌ای نرسیده است.</string>
+    <string name="nearby_bundle_info">آخرین به‌روزرسانی امضاشده: %1$s، معتبر تا %2$s، %3$d کانفیگ.</string>
+    <string name="nearby_bundle_info_opaque">آخرین به‌روزرسانی امضاشده: %1$s، معتبر تا %2$s.</string>
+    <string name="nearby_check_server">بررسی به‌روزرسانی از سرور</string>
+    <string name="nearby_server_verified">به‌روزرسانی تایید شد.</string>
+    <string name="nearby_server_rejected">به‌روزرسانی سرور تایید نشد (%1$s). چیزی تغییر نکرد.</string>
+    <string name="nearby_server_unreachable">دسترسی به سرور به‌روزرسانی ممکن نشد.</string>
+    <string name="nearby_signed_group_name">اطراف (امضاشده)</string>
+
+    <string name="nearby_error_permission">این کار به اجازه نیاز دارد.</string>
+    <string name="nearby_error_bluetooth_off">اول بلوتوث را روشن کنید.</string>
+    <string name="nearby_error_wifi_off">اول وای‌فای را روشن کنید.</string>
+    <string name="nearby_error_unsupported">این گوشی از Wi-Fi Direct پشتیبانی نمی‌کند.</string>
+    <string name="nearby_error_generic">مشکلی پیش آمد (%1$s). وای‌فای باید روشن باشد؛ پیش از اندروید ۱۳، موقعیت مکانی هم باید روشن باشد.</string>
+</resources>

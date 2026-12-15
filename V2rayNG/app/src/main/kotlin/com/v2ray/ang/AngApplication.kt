@@ -24,5 +24,7 @@ class AngApplication : MultiDexApplication() {
 
         //Logger.init().logLevel(if (BuildConfig.DEBUG) LogLevel.FULL else LogLevel.NONE)
         MMKV.initialize(this)
+        // Wi-Fi Direct sharing and the signed-config Bluetooth relay (main process only).
+        com.v2ray.ang.nearby.NearbyIntegration.init(this)
     }
 }

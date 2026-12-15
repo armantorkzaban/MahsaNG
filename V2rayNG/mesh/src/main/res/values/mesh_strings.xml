@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_notification_channel">Nearby</string>
+    <string name="mesh_notification_title">Nearby is on</string>
+    <string name="mesh_notification_sharing">Sharing your connection</string>
+    <string name="mesh_notification_joined">Using a nearby phone</string>
+    <string name="mesh_notification_relay">Relaying configs over Bluetooth</string>
+    <string name="mesh_notification_stop">Stop all</string>
+</resources>

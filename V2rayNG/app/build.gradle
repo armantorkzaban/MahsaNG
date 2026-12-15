@@ -96,6 +96,7 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'], exclude: [])
+    implementation project(':mesh')
     testImplementation 'junit:junit:4.13.2'
 
     // Androidx

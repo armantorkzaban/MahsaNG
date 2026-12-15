@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_notification_channel">اطراف</string>
+    <string name="mesh_notification_title">اطراف روشن است</string>
+    <string name="mesh_notification_sharing">اتصال شما هم‌رسانی می‌شود</string>
+    <string name="mesh_notification_joined">از اتصال گوشی نزدیک استفاده می‌شود</string>
+    <string name="mesh_notification_relay">کانفیگ‌ها با بلوتوث بازپخش می‌شوند</string>
+    <string name="mesh_notification_stop">توقف همه</string>
+</resources>

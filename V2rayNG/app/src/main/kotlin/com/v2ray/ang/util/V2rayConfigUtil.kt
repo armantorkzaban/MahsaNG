@@ -10,6 +10,7 @@ import com.v2ray.ang.AppConfig.ANG_PACKAGE
 import com.v2ray.ang.dto.V2rayConfig
 import com.v2ray.ang.dto.EConfigType
 import com.v2ray.ang.dto.ERoutingMode
+import com.v2ray.ang.nearby.NearbyIntegration
 import com.v2ray.ang.dto.V2rayConfig.Companion.DEFAULT_NETWORK
 import com.v2ray.ang.dto.V2rayConfig.Companion.HTTP
 
@@ -115,6 +116,9 @@ object V2rayConfigUtil {
 
             v2rayConfig.inbounds[1].port = httpPort
 
+            // Nearby sharing: extra inbounds on the Wi-Fi Direct group address only.
+            NearbyIntegration.addShareInbounds(v2rayConfig, settingsStorage)
+
 //            if (httpPort > 0) {
 //                val httpCopy = v2rayConfig.inbounds[0].copy()
 //                httpCopy.port = httpPort
@@ -183,6 +187,8 @@ object V2rayConfigUtil {
                     v2rayConfig.routing.rules.add(globalDirect)
                 }
             }
+            // Nearby sharing: optionally send shared traffic out directly (e.g. via Starlink).
+            NearbyIntegration.addShareRouting(v2rayConfig, settingsStorage)
         } catch (e: Exception) {
             e.printStackTrace()
             return false

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Public keys (base64 DER, from tools/mesh_sign.py pubkey) whose signed bundles the Bluetooth
+         relay accepts. Empty means the relay accepts nothing. The app overrides this array. -->
+    <string-array name="mesh_trusted_keys" translatable="false" />
+
+    <!-- Where online phones fetch the latest signed bundle (base64 text). Empty disables fetching. -->
+    <string name="mesh_bundle_url" translatable="false" />
+</resources>

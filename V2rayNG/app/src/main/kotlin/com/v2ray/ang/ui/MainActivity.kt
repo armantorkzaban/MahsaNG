@@ -657,6 +657,9 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         // Handle navigation view item clicks here.
         when (item.itemId) {
             //R.id.server_profile -> activityClass = MainActivity::class.java
+            R.id.nearby -> {
+                startActivity(Intent(this, com.v2ray.ang.nearby.NearbyActivity::class.java))
+            }
             R.id.sub_setting -> {
                 startActivity(Intent(this, SubSettingActivity::class.java))
             }
