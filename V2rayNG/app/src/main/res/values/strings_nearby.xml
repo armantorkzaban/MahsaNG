@@ -45,5 +45,6 @@
     <string name="nearby_error_bluetooth_off">Turn on Bluetooth first.</string>
     <string name="nearby_error_wifi_off">Turn on Wi-Fi first.</string>
     <string name="nearby_error_unsupported">This phone does not support Wi-Fi Direct.</string>
+    <string name="nearby_error_wifi_direct_in_use">Something else on this phone is using Wi-Fi Direct (for example screen mirroring or a file transfer). Stop that first; this app will not disconnect it.</string>
     <string name="nearby_error_generic">Something went wrong (%1$s). Wi-Fi must be on; before Android 13, Location must be on too.</string>
 </resources>

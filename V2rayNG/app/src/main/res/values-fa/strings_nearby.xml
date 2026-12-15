@@ -45,5 +45,6 @@
     <string name="nearby_error_bluetooth_off">اول بلوتوث را روشن کنید.</string>
     <string name="nearby_error_wifi_off">اول وای‌فای را روشن کنید.</string>
     <string name="nearby_error_unsupported">این گوشی از Wi-Fi Direct پشتیبانی نمی‌کند.</string>
+    <string name="nearby_error_wifi_direct_in_use">چیز دیگری روی این گوشی از Wi-Fi Direct استفاده می‌کند (مثلن نمایش صفحه روی تلویزیون یا انتقال فایل). اول آن را متوقف کنید؛ این برنامه قطعش نمی‌کند.</string>
     <string name="nearby_error_generic">مشکلی پیش آمد (%1$s). وای‌فای باید روشن باشد؛ پیش از اندروید ۱۳، موقعیت مکانی هم باید روشن باشد.</string>
 </resources>

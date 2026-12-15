@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.net.wifi.WpsInfo
 import android.net.wifi.p2p.WifiP2pConfig
 import android.net.wifi.p2p.WifiP2pDevice
+import android.net.wifi.p2p.WifiP2pGroup
 import android.net.wifi.p2p.WifiP2pInfo
 import android.net.wifi.p2p.WifiP2pManager
 import android.net.wifi.p2p.nsd.WifiP2pDnsSdServiceInfo
@@ -55,6 +56,7 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
         private const val GROUP_INFO_RETRIES = 10
         private const val REDISCOVER_MS = 30_000L
         private const val HOST_DISCOVERABLE_MS = 60_000L
+        private const val KEY_OWN_GROUP = "own_group_name"
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -105,8 +107,53 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
         if (hosting) return
         stopDiscovery()
         hosting = true
-        // Leave any old group first; failure here just means there was none.
-        m.removeGroup(ch, action(onFail = { createGroup(descriptor) }, onOk = { createGroup(descriptor) }))
+        // Removing a group is device-wide. A group may already exist on this phone: replace it
+        // only if this app made it. One made by anything else (screen mirroring, a file
+        // transfer, another app) is reported and left alone.
+        m.requestGroupInfo(ch) { existing ->
+            when {
+                !hosting -> Unit
+                existing == null -> createGroup(descriptor)
+                isOwnGroup(existing) -> m.removeGroup(ch, action(
+                    onFail = { if (hosting) createGroup(descriptor) },
+                    onOk = { main.postDelayed({ if (hosting) createGroup(descriptor) }, 500) }
+                ))
+                else -> {
+                    hosting = false
+                    listener.onError("wifi_direct_in_use")
+                }
+            }
+        }
+    }
+
+    private val prefs by lazy { context.getSharedPreferences("mesh_wifi_direct", Context.MODE_PRIVATE) }
+
+    /**
+     * Network name of the group this app created (a random string). Kept across restarts so a
+     * group left behind by a killed process can still be recognised as ours and removed.
+     */
+    private var ownGroupName: String?
+        get() = prefs.getString(KEY_OWN_GROUP, null)
+        set(value) {
+            val e = prefs.edit()
+            if (value == null) e.remove(KEY_OWN_GROUP) else e.putString(KEY_OWN_GROUP, value)
+            e.apply()
+        }
+
+    private fun isOwnGroup(group: WifiP2pGroup): Boolean =
+        group.isGroupOwner && group.networkName != null && group.networkName == ownGroupName
+
+    /** Removes the current group only if this app created it, checked at the moment of removal. */
+    private fun removeOwnGroup() {
+        val m = manager ?: return
+        val ch = channel ?: return
+        if (ownGroupName == null) return
+        m.requestGroupInfo(ch) { group ->
+            when {
+                group == null -> ownGroupName = null
+                isOwnGroup(group) -> m.removeGroup(ch, action(onOk = { ownGroupName = null }))
+            }
+        }
     }
 
     private fun createGroup(descriptor: ShareDescriptor) {
@@ -122,8 +169,10 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // By default Android names the network after the phone ("DIRECT-a3-Sara's Galaxy").
             // Use a neutral name and a fresh random password instead.
+            val name = neutralNetworkName()
+            ownGroupName = name
             val config = WifiP2pConfig.Builder()
-                .setNetworkName(neutralNetworkName())
+                .setNetworkName(name)
                 .setPassphrase(randomPassphrase())
                 .build()
             m.createGroup(ch, config, done)
@@ -154,6 +203,8 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
                     !group.passphrase.isNullOrEmpty()
                 ) {
                     val hi = HostInfo(group.networkName, group.passphrase, owner)
+                    // Before Android 10 the system picks the name; record it as ours here.
+                    ownGroupName = group.networkName
                     hostInfo = hi
                     announce(descriptor)
                     listener.onHostStarted(hi)
@@ -201,9 +252,11 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
         main.removeCallbacks(discoverableTick)
         serviceInfo?.let { m.removeLocalService(ch, it, action()) }
         serviceInfo = null
+        // Nothing of ours is running: touch neither discovery nor any group.
+        if (!wasHosting) return
         m.stopPeerDiscovery(ch, action())
-        m.removeGroup(ch, action())
-        if (wasHosting) listener.onHostStopped()
+        removeOwnGroup()
+        listener.onHostStopped()
     }
 
     // ---------------------------------------------------------------- client
@@ -213,6 +266,8 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
         val ch = ensureChannel() ?: return listener.onError("wifi_direct_unavailable")
         if (hosting || discovering) return
         discovering = true
+        // A group of ours left behind by a killed process would stop this phone joining anyone.
+        removeOwnGroup()
         m.setDnsSdResponseListeners(ch,
             { _, _, _ -> },
             { fullDomain, txt, device: WifiP2pDevice ->
@@ -272,9 +327,16 @@ class WifiDirectShare(private val context: Context, private val listener: Listen
     fun disconnect() {
         val m = manager ?: return
         val ch = channel ?: return
+        val wasPending = pendingHost != null
+        val wasConnected = connectedHost != null
         pendingHost = null
-        m.removeGroup(ch, action())
-        if (connectedHost != null) {
+        // Only undo what this app started: a join in progress, or the group it joined.
+        if (wasPending) {
+            // If the join completed a moment ago there is nothing left to cancel; leave that group.
+            m.cancelConnect(ch, action(onFail = { m.removeGroup(ch, action()) }))
+        }
+        if (wasConnected) {
+            m.removeGroup(ch, action())
             connectedHost = null
             listener.onClientDisconnected()
         }

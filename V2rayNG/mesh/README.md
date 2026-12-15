@@ -53,6 +53,9 @@ Publish `bundle.b64` at the URL set in `mesh_bundle_url`. In the app, override
 - The Wi-Fi Direct network gets a neutral name and a fresh random password on Android 10+
   (Android's default names it after the phone). The phone's own Wi-Fi Direct device name is still
   visible during discovery; the screen tells users how to change it.
+- Removing a Wi-Fi Direct group is device-wide, so the app removes only groups it created (it
+  remembers its own random network name). If something else on the phone is using Wi-Fi Direct,
+  sharing says so and leaves it alone.
 - The BLE advert has no device name. The DNS-SD service type (`_lshare._tcp`) does not name the app.
 - Nothing about the flood is written to disk, except the last applied bundle (so the phone can keep
   relaying it after a restart) and the configs it applies.

@@ -280,6 +280,7 @@ class NearbyActivity : BaseActivity(), MeshController.Listener {
         code == "bluetooth_off" -> getString(R.string.nearby_error_bluetooth_off)
         code == "wifi_off" -> getString(R.string.nearby_error_wifi_off)
         code == "wifi_direct_unsupported" -> getString(R.string.nearby_error_unsupported)
+        code == "wifi_direct_in_use" -> getString(R.string.nearby_error_wifi_direct_in_use)
         code == "no_trusted_key" -> getString(R.string.nearby_relay_unavailable)
         else -> getString(R.string.nearby_error_generic, code)
     }
