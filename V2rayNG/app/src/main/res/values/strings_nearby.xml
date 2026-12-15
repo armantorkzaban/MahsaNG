@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nearby_title">Nearby</string>
+    <string name="nearby_drawer">Nearby (Wi-Fi Direct, Bluetooth)</string>
+
+    <string name="nearby_share_title">Share my connection</string>
+    <string name="nearby_share_desc">Phones nearby can use this phone\'s connection over Wi-Fi Direct. You accept each phone that asks to join. Keep it on only while it is needed.</string>
+    <string name="nearby_share_switch">Share over Wi-Fi Direct</string>
+    <string name="nearby_share_direct">Send shared traffic out directly, not through the VPN server (for Starlink or another unfiltered connection)</string>
+    <string name="nearby_share_starting">Starting…</string>
+    <string name="nearby_share_network">Network: %1$s</string>
+    <string name="nearby_share_password">Password: %1$s</string>
+    <string name="nearby_share_proxy">Phones without the app: scan the code to join, then set the Wi-Fi proxy to %1$s, port %2$d.</string>
+    <string name="nearby_share_needs_core">Connect first: phones nearby can use your connection only while this app is connected.</string>
+    <string name="nearby_share_name_hint">Phones nearby can see this phone\'s Wi-Fi Direct name. Choose a neutral one under Settings → Wi-Fi → Wi-Fi Direct.</string>
+    <string name="nearby_connect">Connect</string>
+
+    <string name="nearby_join_title">Use a nearby phone\'s connection</string>
+    <string name="nearby_join_desc">Find a phone that is sharing and join it. The other phone has to accept.</string>
+    <string name="nearby_find">Find</string>
+    <string name="nearby_stop_finding">Stop finding</string>
+    <string name="nearby_join">Join %1$s</string>
+    <string name="nearby_unnamed_host">nearby phone %1$s</string>
+    <string name="nearby_joining">Joining %1$s… The other phone has to accept.</string>
+    <string name="nearby_joined">Joined %1$s. Your traffic goes through it.</string>
+    <string name="nearby_leave">Leave</string>
+    <string name="nearby_joined_profile_name">Nearby: %1$s</string>
+
+    <string name="nearby_relay_title">Config updates over Bluetooth</string>
+    <string name="nearby_relay_desc">Passes config updates signed by the server on to phones nearby, even without internet. Only signed updates are accepted or passed on; this phone never adds anything of its own.</string>
+    <string name="nearby_relay_switch">Relay signed updates</string>
+    <string name="nearby_relay_unavailable">This build has no server key, so the relay is off.</string>
+    <string name="nearby_relay_status">Phones nearby: %1$d · exchanges: %2$d</string>
+    <string name="nearby_relay_no_advertise">This phone cannot advertise over Bluetooth, but it can still pass updates on to others.</string>
+    <string name="nearby_bundle_none">No signed update yet.</string>
+    <string name="nearby_bundle_info">Latest signed update: %1$s, valid until %2$s, %3$d configs.</string>
+    <string name="nearby_bundle_info_opaque">Latest signed update: %1$s, valid until %2$s.</string>
+    <string name="nearby_check_server">Check the server for an update</string>
+    <string name="nearby_server_verified">Update verified.</string>
+    <string name="nearby_server_rejected">The server\'s update failed verification (%1$s). Nothing was changed.</string>
+    <string name="nearby_server_unreachable">Could not reach the update server.</string>
+    <string name="nearby_signed_group_name">Nearby (signed)</string>
+
+    <string name="nearby_error_permission">This needs permission.</string>
+    <string name="nearby_error_bluetooth_off">Turn on Bluetooth first.</string>
+    <string name="nearby_error_wifi_off">Turn on Wi-Fi first.</string>
+    <string name="nearby_error_unsupported">This phone does not support Wi-Fi Direct.</string>
+    <string name="nearby_error_wifi_direct_in_use">Something else on this phone is using Wi-Fi Direct (for example screen mirroring or a file transfer). Stop that first; this app will not disconnect it.</string>
+    <string name="nearby_error_generic">Something went wrong (%1$s). Wi-Fi must be on; before Android 13, Location must be on too.</string>
+</resources>
